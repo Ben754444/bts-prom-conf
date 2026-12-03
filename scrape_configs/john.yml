@@ -1,8 +1,13 @@
 scrape_configs:
+  - job_name: "john_matrix_psql"
+    metrics_path: "/metrics"
+    scheme: http
+    static_configs:
+      - targets: ["imrelay.oxford.lucas:9187"]
   - job_name: "john_matrix"
     metrics_path: "/_synapse/metrics"
     static_configs:
-      - targets: ["10.20.36.11:9000"]
+      - targets: ["imrelay.oxford.lucas:9000"]
         labels:
           app: "synapse"
   - job_name: "john_homeassistant"
