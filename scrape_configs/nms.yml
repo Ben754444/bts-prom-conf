@@ -1,0 +1,20 @@
+# Network Management Server (10.10.100.31/10.0.2.61)
+
+scrape_configs:
+  - job_name: "nms"
+    static_configs:
+      - targets: ["nms.show.internal.bts-crew.com:9100"]
+        labels:
+          app: "node_exporter"
+          server: "nms"
+
+  - job_name: "nms:lxc"
+    static_configs:
+      - targets: ["nms.show.internal.bts-crew.com:9101"]
+        labels:
+          app: "lxc"
+          server: "nms"
+    scheme: 'https'
+    metrics_path: '/1.0/metrics'
+    tls_config:
+      insecure_skip_verify: true
