@@ -8,6 +8,13 @@ scrape_configs:
           app: "node_exporter"
           server: "nms"
 
+  - job_name: "nms:processes"
+    static_configs:
+      - targets: ["nms.show.internal.bts-crew.com:9256"]
+        labels:
+          app: "process_exporter"
+          server: "nms"
+
   - job_name: "nms:lxc"
     static_configs:
       - targets: ["nms.show.internal.bts-crew.com:9101"]
