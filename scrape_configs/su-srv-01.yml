@@ -5,6 +5,12 @@ scrape_configs:
         labels:
           app: "node_exporter"
 
+  - job_name: "su-srv-01:smart"
+    static_configs:
+      - targets: ["su-srv-01.bath.ac.uk:9633"]
+        labels:
+          app: "smartctl_exporter"
+
   - job_name: "su-srv-01:incus"
     static_configs:
       - targets: ["su-srv-01.bath.ac.uk:8443"]
