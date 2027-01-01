@@ -32,3 +32,11 @@ scrape_configs:
         labels:
           app: "kafka_exporter"
           server: "nms"
+
+  - job_name: "nms:netflow:inlet"
+    static_configs:
+      - targets: ["netflow.show.internal.bts-crew.com:8081"]
+        labels:
+          app: "kafka_exporter"
+          server: "nms"
+    metrics_path: '/api/v0/metrics'
