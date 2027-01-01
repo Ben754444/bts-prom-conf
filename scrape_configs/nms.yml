@@ -25,3 +25,10 @@ scrape_configs:
     metrics_path: '/1.0/metrics'
     tls_config:
       insecure_skip_verify: true
+
+  - job_name: "nms:netflow:kafka"
+    static_configs:
+      - targets: ["netflow.show.internal.bts-crew.com:9308"]
+        labels:
+          app: "kafka_exporter"
+          server: "nms"
