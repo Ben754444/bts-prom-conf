@@ -37,6 +37,6 @@ scrape_configs:
     static_configs:
       - targets: ["netflow.show.internal.bts-crew.com:8081"]
         labels:
-          app: "kafka_exporter"
+          app: "akvorado"
           server: "nms"
     metrics_path: '/api/v0/metrics'
